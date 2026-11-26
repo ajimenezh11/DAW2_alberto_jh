@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="module" src="formulario.mjs"></script>
+
+    <style>
+        .error {
+            background-color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <form action="#" method="get">
+        <h3>Datos personales</h3>
+
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" data-validacion="obligatorio"><br>
+
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" id="apellidos" name="apellidos" data-validacion="obligatorio"><br>
+
+        <label for="dni">DNI:</label>
+        <input type="text" id="dni" name="dni" data-validacion="obligatorio,dni"><br>
+
+        <h3>Cuenta</h3>
+
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email" data-validacion="obligatorio,email"><br>
+
+        <label for="password1">Contraseña:</label>
+        <input type="password" id="password1" name="password1" data-validacion="obligatorio"><br>
+
+        <label for="password2">Repetir contraseña:</label>
+        <input type="password" id="password2" name="password2" data-validacion="obligatorio,iguales"><br>
+
+        <br>
+        <button type="submit">Aceptar</button>
+        <button type="reset">Limpiar</button>
+    </form>
+
+    <div id="ayuda">
+        <p></p>
+    </div>
+</body>
+
+</html>
