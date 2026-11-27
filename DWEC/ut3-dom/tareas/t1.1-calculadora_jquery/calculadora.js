@@ -61,39 +61,35 @@ $(document).ready(() => {
       let numeroActual = parseFloat(pantalla.replace(',', '.'));
       let resultado = 0;
 
-      // Intentamos hacer el cálculo de forma segura
-      try {
-        switch (operador) {
-          case '+':
-            resultado = acumulador + numeroActual;
-            break;
-          case '-':
-            resultado = acumulador - numeroActual;
-            break;
-          case 'x':
-            resultado = acumulador * numeroActual;
-            break;
-          case '÷':
-            if (numeroActual === 0) throw new Error("División por cero");
-            resultado = acumulador / numeroActual;
-            break;
-        }
-
-        pantalla = resultado.toString().replace('.', ',');
-        $input.val(pantalla);
-        
-        acumulador = null;
-        operador = null;
-        reiniciarPantalla = true;
-
-      } catch (error) {
-        pantalla = "ERROR";
-        $input.val(pantalla);
-        
-        acumulador = null;
-        operador = null;
-        reiniciarPantalla = true;
+      switch (operador) {
+        case '+':
+          resultado = acumulador + numeroActual;
+          break;
+        case '-':
+          resultado = acumulador - numeroActual;
+          break;
+        case 'x':
+          resultado = acumulador * numeroActual;
+          break;
+        case '÷':
+          if (numeroActual === 0) {
+            pantalla = "ERROR";
+            $input.val(pantalla);
+            acumulador = null;
+            operador = null;
+            reiniciarPantalla = true;
+            return;
+          }
+          resultado = acumulador / numeroActual;
+          break;
       }
+
+      pantalla = resultado.toString().replace('.', ',');
+      $input.val(pantalla);
+
+      acumulador = null;
+      operador = null;
+      reiniciarPantalla = true;
     }
 
   });
