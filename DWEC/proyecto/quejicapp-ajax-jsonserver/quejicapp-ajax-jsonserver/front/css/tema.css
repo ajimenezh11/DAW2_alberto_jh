@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Quejicapp · Sistema de diseño
+   Archivo: front/css/tema.css
+   Contenido: tokens de color, tipografía, radios, sombras y temas claro/oscuro.
+   ========================================================================== */
+
+:root {
+  --qc-font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --qc-navbar-h: 70px;
+  --qc-sidebar-w: 272px;
+  --qc-sidebar-rail: 86px;
+
+  --qc-radius-xs: 10px;
+  --qc-radius-sm: 12px;
+  --qc-radius-md: 16px;
+  --qc-radius-lg: 20px;
+  --qc-radius-xl: 26px;
+  --qc-radius-pill: 999px;
+
+  --qc-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --qc-transition-slow: 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Tema claro (por defecto)
+   -------------------------------------------------------------------------- */
+:root,
+[data-bs-theme="light"] {
+  color-scheme: light;
+
+  --qc-bg: #f5f7fb;
+  --qc-bg-glow-1: rgba(79, 70, 229, 0.07);
+  --qc-bg-glow-2: rgba(139, 92, 246, 0.06);
+
+  --qc-surface: #ffffff;
+  --qc-surface-2: #eef2f9;
+  --qc-surface-3: #e6ebf4;
+
+  --qc-text: #0f172a;
+  --qc-text-soft: #334155;
+  --qc-muted: #64748b;
+
+  --qc-border: #e2e8f0;
+  --qc-border-strong: #cbd5e1;
+
+  --qc-primary: #4f46e5;
+  --qc-primary-hover: #4338ca;
+  --qc-primary-soft: #eef0ff;
+  --qc-on-primary: #ffffff;
+
+  --qc-accent: #f59e0b;
+  --qc-success: #10b981;
+  --qc-info: #0ea5e9;
+  --qc-danger: #ef4444;
+  --qc-violet: #8b5cf6;
+
+  --qc-warning-fg: #b45309;
+  --qc-info-fg: #0369a1;
+  --qc-success-fg: #047857;
+  --qc-danger-fg: #b91c1c;
+
+  --qc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 14px rgba(15, 23, 42, 0.05);
+  --qc-shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --qc-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+  --qc-ring: 0 0 0 4px rgba(79, 70, 229, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Tema oscuro
+   -------------------------------------------------------------------------- */
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+
+  --qc-bg: #0b1020;
+  --qc-bg-glow-1: rgba(129, 140, 248, 0.12);
+  --qc-bg-glow-2: rgba(139, 92, 246, 0.09);
+
+  --qc-surface: #121a2e;
+  --qc-surface-2: #182238;
+  --qc-surface-3: #1f2b45;
+
+  --qc-text: #e8edf7;
+  --qc-text-soft: #c3cee2;
+  --qc-muted: #94a3b8;
+
+  --qc-border: #243049;
+  --qc-border-strong: #33415e;
+
+  --qc-primary: #818cf8;
+  --qc-primary-hover: #a5b4fc;
+  --qc-primary-soft: #1e2547;
+  --qc-on-primary: #0b1020;
+
+  --qc-accent: #fbbf24;
+  --qc-success: #34d399;
+  --qc-info: #38bdf8;
+  --qc-danger: #fb7185;
+  --qc-violet: #a78bfa;
+
+  --qc-warning-fg: #fbbf24;
+  --qc-info-fg: #7dd3fc;
+  --qc-success-fg: #6ee7b7;
+  --qc-danger-fg: #fda4af;
+
+  --qc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 6px 18px rgba(0, 0, 0, 0.24);
+  --qc-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --qc-shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.5);
+  --qc-ring: 0 0 0 4px rgba(129, 140, 248, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   Puente con las variables de Bootstrap 5.3
+   -------------------------------------------------------------------------- */
+[data-bs-theme] {
+  --bs-body-font-family: var(--qc-font);
+  --bs-body-bg: var(--qc-bg);
+  --bs-body-color: var(--qc-text);
+  --bs-border-color: var(--qc-border);
+  --bs-secondary-color: var(--qc-muted);
+  --bs-emphasis-color: var(--qc-text);
+  --bs-link-color: var(--qc-primary);
+  --bs-link-hover-color: var(--qc-primary-hover);
+  --bs-primary: var(--qc-primary);
+  --bs-primary-rgb: 79, 70, 229;
+}
+
+[data-bs-theme="dark"] {
+  --bs-primary-rgb: 129, 140, 248;
+}
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--qc-font);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--qc-text);
+  background-color: var(--qc-bg);
+  background-image: radial-gradient(
+      900px 520px at 88% -10%,
+      var(--qc-bg-glow-1),
+      transparent 65%
+    ),
+    radial-gradient(
+      720px 440px at -6% 102%,
+      var(--qc-bg-glow-2),
+      transparent 70%
+    );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--qc-transition),
+    color var(--qc-transition);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--qc-font);
+  color: var(--qc-text);
+}
+
+a {
+  color: var(--qc-primary);
+  text-decoration: none;
+  transition: color var(--qc-transition);
+}
+
+a:hover {
+  color: var(--qc-primary-hover);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--qc-primary) 24%, transparent);
+  color: var(--qc-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--qc-primary);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars
+   -------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--qc-border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--qc-border-strong);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--qc-muted);
+  background-clip: content-box;
+}

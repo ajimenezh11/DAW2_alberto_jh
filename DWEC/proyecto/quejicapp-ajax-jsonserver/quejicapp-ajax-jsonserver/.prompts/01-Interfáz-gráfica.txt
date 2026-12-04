@@ -1,0 +1,37 @@
+Esta es tu primera tarea, la interfáz gráfica de Quejicapp, quejicapp debe estar a la altura de las páginas webs de moda actual,
+debes crear una interfáz que de la talla:
+
+COMPONENTES NECESARIOS QUE DEBE TENER:
+
+LEE AGENTS.md antes de hacer nada y comprendelo.
+
+Primero deberás realizar un MOC visual donde se muestre al detalle como va a ser la interfáz.
+Tras la confirmación, deberás de crearla siguiendo las reglas que encontrarás en el archivo Agents.md.
+
+La página deberá tener:
+
+Una barra de navegación responsive, con un icono de quejicapp en la parte izquierda y el usuario registrado en la parte derecha, esta parte podrá
+ser desplegable para cerrar sesión y cambiar el tema de colores de la aplicación.
+
+Un apartado para cambiar el color de claro a oscuro.
+
+En el body, en la parte izquierda, un colapsable sidebar que pueda ocltarse o reducirse solo a iconos cuando se estreche la ventana.
+Se dispondrá de un burguer icon que permitirá mostrar y ocultar el menú.
+
+-La parte central será el área de trabajo donde se mostrará el contenido de las diferentes secciones.
+-Cuando se abra la página se mostrará un dashboard. El dashboard deberá utilizar diferentes componentes para mostrar la información deseada.
+-Al hacer click en el icono de la aplicación se mostrará el dashboard.
+
+En esta tarea se deben implementar únicamente el mockup que incluya las cosas indicadas
+
+*Guía:
+
+1. Crea el archivo index.html con la estructura que se te indica.
+2. Crea un tema de color utilizados y guardalos en la documentación
+3. Inserta las siguientes opciones en el menú (SIDEBAR) (LAS PÁGINAS COMPLEMENTARIAS SOLO DEBEN MOSTRAR UN MENSJAE PARA SABER QUE SE HAN IMPLEMENTADO CORRECTAMENTE):
+ - Usuarios: debe redirigir a la página front/paginas/admin/usuarios.html.
+ - Quejas: debe redirigir a la página front/paginas/quejas.html
+ - Papelera: debe redirigir a la página front/paginas/papelera.html
+
+ 4. En las opciones del usuario deben aparecer las funciones consultar perfil que debe redirigir a front/paginas/miPerfil.html
+ Además debe tener un boton de cerrar sesión, función la cual no debe implementarse por el momento.

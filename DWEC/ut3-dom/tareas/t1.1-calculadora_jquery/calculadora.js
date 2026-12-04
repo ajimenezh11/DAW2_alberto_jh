@@ -60,6 +60,7 @@ $(document).ready(() => {
 
       let numeroActual = parseFloat(pantalla.replace(',', '.'));
       let resultado = 0;
+      
 
       switch (operador) {
         case '+':

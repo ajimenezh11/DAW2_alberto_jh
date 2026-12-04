@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F5F7FB" />
+    <meta
+      name="description"
+      content="Quejicapp · Panel de control para la gestión de quejas."
+    />
+    <title>Dashboard · Quejicapp</title>
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M8 7h16a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-7l-5 3.5V20H8a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3Z' fill='%23fff'/%3E%3Crect x='14.5' y='10' width='3' height='6' rx='1.5' fill='%234f46e5'/%3E%3Ccircle cx='16' cy='18.5' r='1.5' fill='%234f46e5'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <link href="front/css/tema.css" rel="stylesheet" />
+    <link href="front/css/estilos.css" rel="stylesheet" />
+
+    <script src="front/js/tema.js"></script>
+  </head>
+
+  <body data-page="dashboard" data-root=".">
+    <script>
+      if (window.innerWidth >= 992 && window.innerWidth < 1200) {
+        document.body.classList.add("sidebar-collapsed");
+      }
+    </script>
+
+    <div class="app-shell">
+      <div id="appNavbar"></div>
+      <div id="appSidebar"></div>
+      <div class="qc-backdrop" id="appBackdrop" aria-hidden="true"></div>
+
+      <main class="qc-main" id="mainContent">
+        <div class="qc-main-inner">
+          <div class="qc-page-head">
+            <div>
+              <nav aria-label="Ruta de navegación">
+                <ol class="qc-breadcrumb">
+                  <li>
+                    <a href="index.html">
+                      <i class="bi bi-house-door" aria-hidden="true"></i> Inicio
+                    </a>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page">Dashboard</li>
+                </ol>
+              </nav>
+              <h1 class="qc-page-title">
+                Buenos días, Manolo
+                <span class="qc-wave" aria-hidden="true">👋</span>
+              </h1>
+              <p class="qc-page-sub">
+                Viernes, 27 de noviembre de 2026 · Este es el resumen de tu
+                actividad.
+              </p>
+            </div>
+
+            <div class="qc-page-actions">
+              <button
+                type="button"
+                class="btn btn-outline-soft"
+                data-demo="La exportación de datos estará disponible próximamente."
+              >
+                <i class="bi bi-download" aria-hidden="true"></i> Exportar
+              </button>
+              <button
+                type="button"
+                class="btn btn-brand"
+                data-demo="El formulario de nueva queja se implementará en la próxima tarea."
+              >
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Nueva queja
+              </button>
+            </div>
+          </div>
+
+          <!-- Indicadores principales -->
+          <section class="row g-3 g-xl-4" aria-label="Indicadores principales">
+            <div class="col-6 col-xl-3">
+              <article class="qc-card qc-kpi qc-reveal">
+                <div class="qc-kpi-top">
+                  <span class="qc-kpi-icon qc-tone-primary">
+                    <i class="bi bi-inbox" aria-hidden="true"></i>
+                  </span>
+                  <span class="qc-trend qc-trend-neutral">
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i> 12,4%
+                  </span>
+                </div>
+                <p class="qc-kpi-label">Total de quejas</p>
+                <div class="qc-kpi-value-row">
+                  <p class="qc-kpi-value">1.284</p>
+                  <svg
+                    class="qc-sparkline qc-text-primary"
+                    viewBox="0 0 82 30"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M2 24 L14 19 L26 22 L38 13 L50 16 L62 9 L80 5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </div>
+                <p class="qc-kpi-foot">+142 respecto al mes anterior</p>
+              </article>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <article
+                class="qc-card qc-kpi qc-reveal"
+                style="animation-delay: 60ms"
+              >
+                <div class="qc-kpi-top">
+                  <span class="qc-kpi-icon qc-tone-warning">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
+                  </span>
+                  <span class="qc-trend qc-trend-good">
+                    <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                    8,1%
+                  </span>
+                </div>
+                <p class="qc-kpi-label">Pendientes</p>
+                <div class="qc-kpi-value-row">
+                  <p class="qc-kpi-value">86</p>
+                  <svg
+                    class="qc-sparkline qc-text-warning"
+                    viewBox="0 0 82 30"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M2 8 L14 12 L26 9 L38 15 L50 13 L62 19 L80 21"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </div>
+                <p class="qc-kpi-foot">18 de ellas aún sin asignar</p>
+              </article>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <article
+                class="qc-card qc-kpi qc-reveal"
+                style="animation-delay: 120ms"
+              >
+                <div class="qc-kpi-top">
+                  <span class="qc-kpi-icon qc-tone-info">
+                    <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                  </span>
+                  <span class="qc-trend qc-trend-warn">
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i> 4,2%
+                  </span>
+                </div>
+                <p class="qc-kpi-label">En proceso</p>
+                <div class="qc-kpi-value-row">
+                  <p class="qc-kpi-value">214</p>
+                  <svg
+                    class="qc-sparkline qc-text-info"
+                    viewBox="0 0 82 30"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M2 22 L14 18 L26 20 L38 14 L50 16 L62 10 L80 8"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </div>
+                <p class="qc-kpi-foot">42 con prioridad alta</p>
+              </article>
+            </div>
+
+            <div class="col-6 col-xl-3">
+              <article
+                class="qc-card qc-kpi qc-reveal"
+                style="animation-delay: 180ms"
+              >
+                <div class="qc-kpi-top">
+                  <span class="qc-kpi-icon qc-tone-success">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  </span>
+                  <span class="qc-trend qc-trend-good">
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i> 9,6%
+                  </span>
+                </div>
+                <p class="qc-kpi-label">Resueltas</p>
+                <div class="qc-kpi-value-row">
+                  <p class="qc-kpi-value">984</p>
+                  <svg
+                    class="qc-sparkline qc-text-success"
+                    viewBox="0 0 82 30"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M2 25 L14 21 L26 23 L38 16 L50 18 L62 11 L80 6"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                </div>
+                <p class="qc-kpi-foot">Tasa de resolución del 76,6%</p>
+              </article>
+            </div>
+          </section>
+
+          <!-- Evolución y categorías -->
+          <section class="row g-3 g-xl-4 mt-1" aria-label="Análisis de quejas">
+            <div class="col-12 col-xl-8">
+              <div class="qc-card h-100">
+                <div class="qc-card-head">
+                  <div>
+                    <h2 class="qc-card-title">Evolución de quejas</h2>
+                    <p class="qc-card-sub">
+                      Recibidas frente a resueltas en el periodo seleccionado
+                    </p>
+                  </div>
+                  <div
+                    class="d-flex align-items-center gap-3 flex-wrap ms-xl-auto"
+                  >
+                    <div class="qc-chart-legend">
+                      <span>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-primary)"
+                        ></i>
+                        Recibidas
+                      </span>
+                      <span>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-success)"
+                        ></i>
+                        Resueltas
+                      </span>
+                    </div>
+                    <div
+                      class="qc-segmented"
+                      role="group"
+                      aria-label="Periodo de la gráfica"
+                    >
+                      <button
+                        type="button"
+                        data-range="7d"
+                        title="Últimos 7 días"
+                      >
+                        7d
+                      </button>
+                      <button
+                        type="button"
+                        data-range="30d"
+                        title="Últimos 30 días"
+                      >
+                        30d
+                      </button>
+                      <button
+                        type="button"
+                        data-range="12m"
+                        class="active"
+                        title="Últimos 12 meses"
+                      >
+                        12m
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="qc-card-body pb-2">
+                  <div class="qc-chart-wrap">
+                    <svg
+                      class="qc-area-chart"
+                      data-area-chart
+                      viewBox="0 0 760 280"
+                      role="img"
+                      aria-label="Gráfica de evolución de quejas recibidas y resueltas"
+                    >
+                      <defs>
+                        <linearGradient
+                          id="qcAreaFill"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            class="qc-chart-stop-top"
+                          ></stop>
+                          <stop
+                            offset="100%"
+                            class="qc-chart-stop-bottom"
+                          ></stop>
+                        </linearGradient>
+                      </defs>
+                      <g data-chart-grid></g>
+                      <path data-chart-area fill="url(#qcAreaFill)"></path>
+                      <path data-chart-line class="qc-chart-line"></path>
+                      <path
+                        data-chart-line-2
+                        class="qc-chart-line-2"
+                      ></path>
+                      <g data-chart-dots></g>
+                      <g data-chart-axis></g>
+                    </svg>
+                  </div>
+                  <div class="qc-chart-insights">
+                    <div>
+                      <span>Tiempo medio de respuesta</span>
+                      <strong>3 h 12 min</strong>
+                    </div>
+                    <div>
+                      <span>Tasa de resolución</span>
+                      <strong>76,6%</strong>
+                    </div>
+                    <div>
+                      <span>Satisfacción media</span>
+                      <strong>4,7 / 5</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+              <div class="qc-card h-100">
+                <div class="qc-card-head">
+                  <div>
+                    <h2 class="qc-card-title">Quejas por categoría</h2>
+                    <p class="qc-card-sub">Distribución del último mes</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="qc-icon-btn qc-icon-btn-sm"
+                    aria-label="Más opciones de categorías"
+                    data-demo="Opciones de la gráfica no disponibles en el mockup."
+                  >
+                    <i class="bi bi-three-dots" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <div class="qc-card-body">
+                  <div class="qc-donut-wrap">
+                    <div
+                      class="qc-donut"
+                      role="img"
+                      aria-label="Distribución de quejas: atención al cliente 38%, facturación 26%, producto 18%, envío 12% y otros 6%"
+                    >
+                      <div class="qc-donut-center">
+                        <strong>1.284</strong>
+                        <span>quejas</span>
+                      </div>
+                    </div>
+                    <ul class="qc-legend">
+                      <li>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-primary)"
+                        ></i>
+                        <span class="qc-legend-label">Atención al cliente</span>
+                        <strong>38%</strong>
+                      </li>
+                      <li>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-info)"
+                        ></i>
+                        <span class="qc-legend-label">Facturación</span>
+                        <strong>26%</strong>
+                      </li>
+                      <li>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-accent)"
+                        ></i>
+                        <span class="qc-legend-label">Producto defectuoso</span>
+                        <strong>18%</strong>
+                      </li>
+                      <li>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-success)"
+                        ></i>
+                        <span class="qc-legend-label">Envío</span>
+                        <strong>12%</strong>
+                      </li>
+                      <li>
+                        <i
+                          class="qc-legend-dot"
+                          style="background: var(--qc-violet)"
+                        ></i>
+                        <span class="qc-legend-label">Otros</span>
+                        <strong>6%</strong>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="qc-donut-foot">
+                    <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                    <span>
+                      <strong>Facturación</strong> crece un 8,2% este mes
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Últimas quejas y actividad -->
+          <section class="row g-3 g-xl-4 mt-1" aria-label="Actividad reciente">
+            <div class="col-12 col-xl-8">
+              <div class="qc-card h-100 d-flex flex-column">
+                <div class="qc-card-head">
+                  <div>
+                    <h2 class="qc-card-title">Últimas quejas</h2>
+                    <p class="qc-card-sub">
+                      Las incidencias más recientes del sistema
+                    </p>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <button
+                      type="button"
+                      class="btn btn-outline-soft btn-sm"
+                      data-demo="Los filtros avanzados se implementarán en la próxima tarea."
+                    >
+                      <i class="bi bi-funnel" aria-hidden="true"></i> Filtrar
+                    </button>
+                    <a
+                      href="front/paginas/quejas.html"
+                      class="btn btn-outline-soft btn-sm"
+                    >
+                      Ver todas
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="qc-card-body pt-3">
+                  <div class="table-responsive">
+                    <table class="table qc-table align-middle">
+                      <thead>
+                        <tr>
+                          <th scope="col">Queja</th>
+                          <th scope="col">Categoría</th>
+                          <th scope="col">Prioridad</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Fecha</th>
+                          <th scope="col">Agente</th>
+                          <th scope="col" class="text-end">
+                            <span class="visually-hidden">Acciones</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>
+                            <div class="qc-subject">
+                              Pedido no recibido tras 10 días
+                              <small>#Q-1284 · Canal web</small>
+                            </div>
+                          </td>
+                          <td>Envío</td>
+                          <td>
+                            <span class="qc-chip qc-chip-danger">Alta</span>
+                          </td>
+                          <td>
+                            <span class="qc-chip qc-chip-warning">
+                              Pendiente
+                            </span>
+                          </td>
+                          <td class="qc-date">27 nov 2026</td>
+                          <td>
+                            <div class="qc-agent">
+                              <span class="qc-avatar qc-avatar-sm">LM</span>
+                              <span>Laura M.</span>
+                            </div>
+                          </td>
+                          <td class="text-end">
+                            <button
+                              type="button"
+                              class="qc-icon-btn qc-icon-btn-sm qc-table-actions"
+                              aria-label="Ver detalle de la queja Q-1284"
+                              data-demo="El detalle de la queja se implementará próximamente."
+                            >
+                              <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>
+                            <div class="qc-subject">
+                              Cobro duplicado en la factura de octubre
+                              <small>#Q-1283 · Canal email</small>
+                            </div>
+                          </td>
+                          <td>Facturación</td>
+                          <td>
+                            <span class="qc-chip qc-chip-danger">Alta</span>
+                          </td>
+                          <td>
+                            <span class="qc-chip qc-chip-info">
+                              En proceso
+                            </span>
+                          </td>
+                          <td class="qc-date">26 nov 2026</td>
+                          <td>
+                            <div class="qc-agent">
+                              <span class="qc-avatar qc-avatar-sm">DR</span>
+                              <span>Diego R.</span>
+                            </div>
+                          </td>
+                          <td class="text-end">
+                            <button
+                              type="button"
+                              class="qc-icon-btn qc-icon-btn-sm qc-table-actions"
+                              aria-label="Ver detalle de la queja Q-1283"
+                              data-demo="El detalle de la queja se implementará próximamente."
+                            >
+                              <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>
+                            <div class="qc-subject">
+                              La app se cierra al adjuntar fotos
+                              <small>#Q-1282 · Canal app</small>
+                            </div>
+                          </td>
+                          <td>Producto</td>
+                          <td>
+                            <span class="qc-chip qc-chip-warning">Media</span>
+                          </td>
+                          <td>
+                            <span class="qc-chip qc-chip-info">
+                              En proceso
+                            </span>
+                          </td>
+                          <td class="qc-date">26 nov 2026</td>
+                          <td>
+                            <div class="qc-agent">
+                              <span class="qc-avatar qc-avatar-sm">SP</span>
+                              <span>Sara P.</span>
+                            </div>
+                          </td>
+                          <td class="text-end">
+                            <button
+                              type="button"
+                              class="qc-icon-btn qc-icon-btn-sm qc-table-actions"
+                              aria-label="Ver detalle de la queja Q-1282"
+                              data-demo="El detalle de la queja se implementará próximamente."
+                            >
+                              <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>
+                            <div class="qc-subject">
+                              Cambio de dirección no aplicado
+                              <small>#Q-1281 · Canal teléfono</small>
+                            </div>
+                          </td>
+                          <td>Atención al cliente</td>
+                          <td>
+                            <span class="qc-chip qc-chip-warning">Media</span>
+                          </td>
+                          <td>
+                            <span class="qc-chip qc-chip-success">
+                              Resuelta
+                            </span>
+                          </td>
+                          <td class="qc-date">25 nov 2026</td>
+                          <td>
+                            <div class="qc-agent">
+                              <span class="qc-avatar qc-avatar-sm">LM</span>
+                              <span>Laura M.</span>
+                            </div>
+                          </td>
+                          <td class="text-end">
+                            <button
+                              type="button"
+                              class="qc-icon-btn qc-icon-btn-sm qc-table-actions"
+                              aria-label="Ver detalle de la queja Q-1281"
+                              data-demo="El detalle de la queja se implementará próximamente."
+                            >
+                              <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td>
+                            <div class="qc-subject">
+                              Solicitud de factura simplificada
+                              <small>#Q-1280 · Canal web</small>
+                            </div>
+                          </td>
+                          <td>Facturación</td>
+                          <td>
+                            <span class="qc-chip qc-chip-neutral">Baja</span>
+                          </td>
+                          <td>
+                            <span class="qc-chip qc-chip-success">
+                              Resuelta
+                            </span>
+                          </td>
+                          <td class="qc-date">25 nov 2026</td>
+                          <td>
+                            <div class="qc-agent">
+                              <span class="qc-avatar qc-avatar-sm">DR</span>
+                              <span>Diego R.</span>
+                            </div>
+                          </td>
+                          <td class="text-end">
+                            <button
+                              type="button"
+                              class="qc-icon-btn qc-icon-btn-sm qc-table-actions"
+                              aria-label="Ver detalle de la queja Q-1280"
+                              data-demo="El detalle de la queja se implementará próximamente."
+                            >
+                              <i class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="qc-table-foot">
+                  <span>
+                    Mostrando <strong>5</strong> de <strong>1.284</strong> quejas
+                  </span>
+                  <div class="qc-pagination" aria-label="Paginación de quejas">
+                    <button type="button" aria-label="Página anterior" disabled>
+                      <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="is-active"
+                      aria-current="page"
+                      aria-label="Página 1"
+                    >
+                      1
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Página 2"
+                      data-demo="La paginación completa se implementará en la próxima tarea."
+                    >
+                      2
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Página 3"
+                      data-demo="La paginación completa se implementará en la próxima tarea."
+                    >
+                      3
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Página siguiente"
+                      data-demo="La paginación completa se implementará en la próxima tarea."
+                    >
+                      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-4">
+              <div class="d-flex flex-column gap-3 gap-xl-4">
+                <div class="qc-card">
+                  <div class="qc-card-head">
+                    <div>
+                      <h2 class="qc-card-title">Actividad reciente</h2>
+                      <p class="qc-card-sub">Últimos movimientos del equipo</p>
+                    </div>
+                  </div>
+                  <div class="qc-card-body">
+                    <ul class="qc-timeline">
+                      <li>
+                        <span class="qc-timeline-icon qc-tone-primary">
+                          <i class="bi bi-person-plus" aria-hidden="true"></i>
+                        </span>
+                        <p>
+                          <strong>Sara P.</strong> se ha unido al equipo de
+                          soporte.
+                        </p>
+                        <time datetime="2026-11-27T08:48">Hace 12 minutos</time>
+                      </li>
+                      <li>
+                        <span class="qc-timeline-icon qc-tone-success">
+                          <i
+                            class="bi bi-check2-circle"
+                            aria-hidden="true"
+                          ></i>
+                        </span>
+                        <p>
+                          <strong>Laura M.</strong> resolvió la queja
+                          <strong>#Q-1281</strong>.
+                        </p>
+                        <time datetime="2026-11-27T08:00">Hace 1 hora</time>
+                      </li>
+                      <li>
+                        <span class="qc-timeline-icon qc-tone-info">
+                          <i class="bi bi-chat-dots" aria-hidden="true"></i>
+                        </span>
+                        <p>
+                          <strong>Diego R.</strong> respondió al cliente en
+                          <strong>#Q-1283</strong>.
+                        </p>
+                        <time datetime="2026-11-27T07:00">Hace 2 horas</time>
+                      </li>
+                      <li>
+                        <span class="qc-timeline-icon qc-tone-warning">
+                          <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+                        </span>
+                        <p>
+                          <strong>#Q-1280</strong> se reasignó al equipo de
+                          Soporte N2.
+                        </p>
+                        <time datetime="2026-11-27T06:00">Hace 3 horas</time>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="qc-card">
+                  <div class="qc-card-head">
+                    <div>
+                      <h2 class="qc-card-title">Rendimiento del servicio</h2>
+                      <p class="qc-card-sub">Objetivos del mes en curso</p>
+                    </div>
+                    <span class="qc-chip qc-chip-success">En objetivo</span>
+                  </div>
+                  <div class="qc-card-body">
+                    <div class="qc-progress-item">
+                      <div class="qc-progress-head">
+                        <span>Primera respuesta &lt; 2 h</span>
+                        <strong>92%</strong>
+                      </div>
+                      <div
+                        class="qc-progress"
+                        role="progressbar"
+                        aria-label="Primera respuesta en menos de 2 horas"
+                        aria-valuenow="92"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="qc-progress-bar"
+                          style="width: 92%"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <div class="qc-progress-item">
+                      <div class="qc-progress-head">
+                        <span>Resolución &lt; 48 h</span>
+                        <strong>78%</strong>
+                      </div>
+                      <div
+                        class="qc-progress"
+                        role="progressbar"
+                        aria-label="Resolución en menos de 48 horas"
+                        aria-valuenow="78"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="qc-progress-bar is-info"
+                          style="width: 78%"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <div class="qc-progress-item">
+                      <div class="qc-progress-head">
+                        <span>Satisfacción del cliente</span>
+                        <strong>88%</strong>
+                      </div>
+                      <div
+                        class="qc-progress"
+                        role="progressbar"
+                        aria-label="Satisfacción del cliente"
+                        aria-valuenow="88"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="qc-progress-bar is-success"
+                          style="width: 88%"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <div class="qc-progress-item">
+                      <div class="qc-progress-head">
+                        <span>Reaperturas</span>
+                        <strong>6%</strong>
+                      </div>
+                      <div
+                        class="qc-progress"
+                        role="progressbar"
+                        aria-label="Porcentaje de reaperturas"
+                        aria-valuenow="6"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div
+                          class="qc-progress-bar is-danger"
+                          style="width: 6%"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="qc-footer">
+            <span>© 2026 Quejicapp · Mockup v0.1</span>
+            <span>
+              Hecho con
+              <i class="bi bi-heart-fill" style="color: var(--qc-danger)"></i>
+              para un servicio mejor
+            </span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div
+      class="qc-toast-stack"
+      id="qcToasts"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="front/js/componentes/layout.js"></script>
+    <script src="front/js/app.js"></script>
+  </body>
+</html>
